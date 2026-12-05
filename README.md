@@ -14,7 +14,7 @@ Gacky-Labは、AIで生成した音楽を自分の表現として作り込みた
 
 曲全体の仕上がりは気に入っていても、この一打だけは元の響きを残したい。FADERAは、完成音源の気になる数秒をブラインドで聴き比べ、選んだ音を24ビットWAVに書き出せる無料のブラウザーアプリです。音声は端末内で処理します。
 
-[日本語で試す](https://fadera.pages.dev/?lang=ja) · [English](https://fadera.pages.dev/?lang=en) · [ソースと使い方](apps/yoin/) · [公開ショートと投稿素材](docs/fadera/shorts/)
+[日本語で試す](https://fadera.pages.dev/?lang=ja) · [English](https://fadera.pages.dev/?lang=en) · [ソースと使い方](apps/yoin/) · [公開ショートと投稿素材](docs/fadera/shorts/) · [国別アクセス集計](docs/fadera/analytics/)
 
 [**Research portfolio / 研究一覧**](#research-portfolio) · [**CDE**](#creative-deviation-evaluation-cde) · [**Watch the demo / デモ**](#verified-demo) · [**Engineering evidence / 検証実績**](#engineering-evidence) · [**Development roadmap / 開発計画**](#development-roadmap)
 
