@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FADERA by Gacky-Lab</title>
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f4f0ff'/%3E%3Cg transform='skewX(-10)' fill='%235743df'%3E%3Crect x='5' y='13' width='4' height='8' rx='2'/%3E%3Crect x='11' y='8' width='4' height='16' rx='2'/%3E%3Crect x='17' y='3' width='4' height='26' rx='2'/%3E%3Crect x='23' y='9' width='4' height='15' rx='2' fill='%23865aeb'/%3E%3Crect x='28' y='13' width='3' height='7' rx='1.5' fill='%23a56cea'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#202439; --sub:#5d647b; --line:#e2e4ef;
+  --accent:#5743df; --pale:#f3f1ff; --dim:#b7bfd7;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:#f5f6fb;font:14px/1.55 Inter,"Segoe UI","Yu Gothic UI",Meiryo,sans-serif}
+button,input,output{font:inherit}
+button{color:inherit;background:transparent;border:0;cursor:pointer;font-weight:600}
+button:disabled{cursor:default}
+:focus-visible,.drop:focus-within{outline:3px solid #8c77ff;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:25px;letter-spacing:-.035em}
+h2{font-size:17px}
+h3{font-size:15px}
+a{color:var(--accent)}
+.shell{max-width:1220px;margin:auto;padding-inline:36px}
+.row,.spread{display:flex;align-items:center;gap:12px}
+.spread{justify-content:space-between}
+.minor{color:var(--sub);font-size:13px}
+.topbar{background:white;border-bottom:1px solid var(--line)}
+.topbar .shell{height:64px}
+.brand{font:800 21px Inter,"Segoe UI",sans-serif;letter-spacing:.04em;gap:10px}
+.mark{display:flex;align-items:center;gap:3px;transform:skew(-12deg)}
+.mark i{width:4px;height:10px;border-radius:3px;background:var(--accent)}
+.mark i:nth-child(2){height:21px}
+.mark i:nth-child(3){height:30px}
+.mark i:nth-child(4){height:19px;background:#8b64f5}
+.mark i:nth-child(5){height:12px;background:#ae77ef}
+.by{font:500 13px Inter,"Segoe UI",sans-serif;letter-spacing:0;color:var(--sub);white-space:nowrap}
+.privacy,.help{display:flex;align-items:center;gap:8px;font-size:13px}
+.privacy{color:#196d63;margin-right:12px}
+.lock{width:13px;height:10px;border:1.6px solid currentColor;border-radius:3px;position:relative;margin-top:4px}
+.lock:before{content:"";position:absolute;width:5px;height:5px;left:2px;bottom:8px;border:1px solid currentColor;border-radius:5px 5px 0 0}
+.help{border:1px solid var(--line);border-radius:9px;padding:7px 12px}
+.help:hover,.tabs button:hover{color:var(--accent)}
+.help b{border:1.5px solid currentColor;border-radius:50%;width:16px;height:16px;font:700 11px/14px sans-serif}
+.toolbar{margin:24px 0 18px}
+.primary{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:white;border-radius:10px;padding:11px 21px}
+.primary:hover:enabled{background:#4532c6}
+.primary:disabled{color:#70768a;background:#e4e6f0}
+.arrow{display:inline-block;width:16px;height:7px;position:relative;border:2px solid currentColor;border-top:0;border-radius:0 0 3px 3px;margin-top:9px}
+.arrow:before,.arrow:after{content:"";position:absolute;left:50%}
+.arrow:before{width:2px;height:11px;top:-11px;margin-left:-1px;background:currentColor}
+.arrow:after{width:6px;height:6px;border-right:2px solid;border-bottom:2px solid;top:-8px;margin-left:-4px;transform:rotate(45deg)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 338px;grid-template-areas:"intake setup" "monitor setup" "regions setup";gap:18px;margin-bottom:30px}
+.card{min-width:0;padding:20px 24px;border:1px solid var(--line);border-radius:17px;background:white;box-shadow:0 3px 9px #262a5205}
+.intake{grid-area:intake}
+.tabs,.switcher{display:flex;padding:4px;background:#eff0f7;border-radius:10px}
+.tabs button,.aud{padding:6px 15px;color:var(--sub);border-radius:7px;font-size:13px}
+.tabs button[aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 1px 5px #1e24531a}
+.slots{display:flex;gap:10px;margin:15px 0 9px}
+.drop{flex:1;min-width:0;position:relative;display:flex;gap:15px;align-items:center;justify-content:center;padding:24px 12px;border:1.5px dashed #b5b2e7;border-radius:12px;background:#fafaff}
+.drop:hover,.drop.drag-over{background:var(--pale);border-color:var(--accent)}
+.drop.drag-over{box-shadow:inset 0 0 0 2px var(--accent)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.drop .text{min-width:0}
+.drop strong,.filename{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drop strong{font-size:15px}
+.filename{color:var(--accent);font-size:13px;margin-top:3px}
+.upload{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:var(--accent);background:#edeaff}
+.upload .arrow:after{transform:rotate(225deg);top:-11px}
+#status{color:var(--accent);font-size:13px;margin-top:8px}
+#status:empty{display:none}
+#status.error{color:#a02742}
+.setup{grid-area:setup;align-self:start;position:sticky;top:16px}
+.styles{display:grid;gap:10px;margin:16px 0 12px}
+.styles button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:14px 12px}
+.styles button:hover{border-color:#a49ae5}
+.styles button[aria-pressed=true]{background:var(--pale);border-color:var(--accent);box-shadow:inset 0 0 0 .5px var(--accent)}
+.styles button[aria-pressed=true] strong{color:var(--accent)}
+.styles button:after{content:"";margin-left:auto;flex:none;width:13px;height:13px;border-radius:50%;border:1px solid #c5c9da}
+.styles button[aria-pressed=true]:after{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px white}
+.styles small{display:block;font-size:12px;font-weight:400;color:var(--sub);margin-top:3px}
+.symbol{width:39px;height:39px;flex:none;display:flex;justify-content:center;align-items:center;gap:3px;background:#e7e2ff;border-radius:11px;color:var(--accent)}
+.symbol i{width:3px;height:8px;border-radius:2px;background:currentColor}
+.live i:nth-child(2),.live i:nth-child(4){height:15px}
+.live i:nth-child(3){height:23px}
+.dtm{color:#126f9d;background:#e0f1ff;gap:6px}
+.dtm i{position:relative;width:2px;height:20px}
+.dtm i:after{content:"";position:absolute;left:-2px;top:4px;border-radius:1px;width:6px;height:4px;background:currentColor}
+.dtm i:nth-child(2):after{top:12px}
+.dtm i:nth-child(3):after{top:7px}
+.tail{color:#b25224;background:#fff0df}
+.tail i:nth-child(1){height:20px}
+.tail i:nth-child(2){height:15px}
+.tail i:nth-child(3){height:10px}
+.tail i:nth-child(4){height:5px}
+.rule{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+.recording{cursor:pointer;font-size:13px;font-weight:600}
+#recording{appearance:none;flex:none;cursor:pointer;width:35px;height:21px;border-radius:16px;margin:0;background:#939ab1;padding:3px}
+#recording:checked{background:var(--accent)}
+#recording:before{content:"";display:block;background:white;border-radius:100%;width:15px;height:15px}
+#recording:checked:before{transform:translateX(14px)}
+input{accent-color:var(--accent)}
+input[type=range]{width:100%;cursor:pointer;margin:0}
+input:disabled{cursor:default}
+#pct{color:var(--accent);font-weight:700;font-size:18px}
+#amount{margin:12px 0 3px}
+#details{margin-top:12px}
+.monitor{grid-area:monitor;min-width:0}
+.activity{color:var(--accent);font-variant-numeric:tabular-nums}
+.activity:not([hidden]):not([data-stage="done"])+.deck{display:none}
+#phase,#analysisPercent{font-size:18px;font-weight:700}
+#analysisPercent{margin-left:auto}
+#cancel{padding:6px 12px;border:1px solid var(--line);border-radius:9px}
+#progress{width:100%;height:15px;accent-color:var(--accent);margin:12px 0}
+.metrics{flex-wrap:wrap}
+.metrics span:empty{display:none}
+.activity[data-stage="done"]{display:flex;align-items:center;gap:16px;background:none;box-shadow:none;border:0;padding:0 4px 9px;color:#176e61}
+.activity[data-stage="done"] :is(#phase,#analysisPercent){font-size:13px}
+.activity[data-stage="done"] #phase:before{content:"✓ ";font-weight:bold}
+.activity[data-stage="done"] #analysisTime{display:none}
+.deck{color:white;background:#1c2035;border-color:#222741}
+#name{font-size:16px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#demo,#unloop{flex:none;font-size:12px;border-radius:8px;border:1px solid #545c7a;padding:6px 11px}
+#demo:hover,#unloop:hover{background:#393e5c}
+.track{position:relative;margin:15px 0 10px}
+canvas{display:block;width:100%;height:138px;background:#121628;border-radius:10px;cursor:crosshair}
+#seek{display:block;accent-color:#a798ff;height:13px;margin-top:2px}
+.legend{gap:14px;color:var(--dim);font-size:12px}
+.legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:#a798ff}
+.legend span+span:before{background:#50e2cd}
+#time{font:500 13px/1.5 "IBM Plex Mono",Consolas,monospace;color:#dee2fa}
+.transport{flex-wrap:wrap;margin-top:14px}
+#play{border-radius:22px;color:#1c2035;background:white;min-width:94px;padding:9px 14px}
+.switcher{background:#111527}
+.aud{color:#dee2fa}
+.aud[aria-pressed=true]{background:#6552e6;color:white}
+.aud:disabled,#play:disabled{opacity:.5}
+#output{grid-area:regions}
+.regions{margin:10px 0 0;padding:0;list-style:none}
+.regions li{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:5px 0}
+.regions button{font-variant-numeric:tabular-nums;color:var(--accent);padding:7px 10px;border-radius:8px}
+.regions button:hover{background:var(--pale)}
+.regions label{font-size:13px;cursor:pointer}
+dialog{max-width:min(480px,92vw);border:0;color:var(--ink);padding:25px;border-radius:16px}
+dialog::backdrop{background:#11152888}
+dialog h3{margin:17px 0 4px}
+dialog button{font-size:21px}
+#compareDialog{width:min(470px,92vw)}
+#compareDialog button,.reviewActions button{font-size:14px;padding:8px 12px;border-radius:8px;border:1px solid var(--line)}
+#compareDialog button:disabled{opacity:.45}
+#compareDialog button[aria-pressed=true]{background:var(--accent);color:white}
+.bounds{display:flex;gap:12px;margin:12px 0}
+.bounds label{flex:1;min-width:0}
+.bounds input, #overallChoice{width:100%;padding:7px;border:1px solid var(--line);border-radius:7px}
+.reviewActions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+#trialFeedback{color:var(--sub);margin-top:10px}
+@media(min-width:841px){
+  .workspace{grid-template-rows:min-content min-content 1fr}
+}
+@media(max-width:950px){
+  .shell{padding-inline:20px}
+  .card{padding:18px}
+  .slots{flex-wrap:wrap}
+  .drop{min-width:210px}
+}
+@media(max-width:840px){
+  .workspace{grid-template-columns:1fr;grid-template-areas:"intake" "monitor" "setup" "regions";gap:13px}
+  .setup{position:static}
+  .toolbar{margin:15px 0;position:sticky;top:0;z-index:2;background:#f5f6fb;padding:6px 0}
+  .activity{scroll-margin-top:68px}
+}
+@media(max-width:540px){
+  .shell{padding-inline:14px}
+  .topbar .shell{height:52px}
+  .brand{font-size:17px;gap:8px}
+  .by{font-size:12px}
+  .privacy,.help b{display:none}
+  h1{font-size:19px}
+  h2{font-size:16px}
+  .card{padding:16px}
+  .primary{padding:9px 13px}
+  .tabs button,.aud{padding:6px 10px}
+  .intake>.spread{flex-wrap:wrap}
+  .drop{padding:18px 10px}
+  .transport{gap:7px}
+  #play{min-width:68px;padding:9px}
+  canvas{height:105px}
+  .activity>.row{flex-wrap:wrap}
+}
+</style>
+<!-- WORKSPACE STYLES -->
+</head>
+<body>
+<div class="appFrame">
+<aside class="rail">
+  <div class="brand row"><span class="brandTile"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span><span>FADERA<a class="by" href="#creatorLinks" aria-label="Gacky-Labの公式リンクへ">by Gacky-Lab</a></span></div>
+  <nav class="workspaceNav" aria-label="ワークスペース">
+    <button data-view="editor" aria-current="page"><i class="navIcon mixIcon" aria-hidden="true"></i>ミックス編集</button>
+    <button data-view="presets"><i class="navIcon presetIcon" aria-hidden="true"></i>プリセット</button>
+    <button data-view="history"><i class="navIcon historyIcon" aria-hidden="true"></i>試聴履歴</button>
+  </nav>
+  <details class="creatorLinks" id="creatorLinks" open>
+    <summary><span class="creatorDesktop">Gackyのリンク</span><span class="creatorMobile">by Gacky-Lab</span></summary>
+    <nav class="creatorItems" aria-label="Gackyの公式プロフィール">
+      <a href="https://github.com/Gacky-Lab" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.39v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.88.51-1.08-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.6.83-2.16-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.7 7.7 0 0 1 8 3.82c.68 0 1.37.09 2.01.27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.28.83 2.16 0 3.08-1.87 3.75-3.66 3.95.29.25.54.74.54 1.49v2.21c0 .22.14.47.55.39A8 8 0 0 0 8 0Z"/></svg>GitHub</a>
+      <a href="https://www.youtube.com/@Yt-jt8pp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22.4 6.2C21.8 4.4 20.4 4 12 4S2.2 4.4 1.6 6.2C1.1 7.6 1 10 1 12s.1 4.4.6 5.8C2.2 19.6 3.6 20 12 20s9.8-.4 10.4-2.2c.5-1.4.6-3.8.6-5.8s-.1-4.4-.6-5.8ZM10 8.5l6 3.5-6 3.5Z"/></svg>YouTube</a>
+      <a href="https://x.com/VG4HsenZZY" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.9 7.9L23.2 22h-6.4l-5-7.5L5.2 22H2l8.3-9.5L2.5 2H9l4.5 6.8L18.9 2Zm-1 18h1.8L8 3.9H6.1L17.9 20Z"/></svg>X</a>
+      <a href="https://suno.com/@gacky" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5 21 3v13a3.5 3.5 0 1 1-2-3.2V7l-8 1.7v9a3.5 3.5 0 1 1-2-3.2Z"/></svg>Suno</a>
+    </nav>
+  </details>
+  <div class="localeSwitch" role="group" aria-label="表示言語">
+    <button type="button" data-language="ja" lang="ja">日本語</button><button type="button" data-language="en" lang="en">English</button>
+  </div>
+  <div class="railFoot"><button class="help" id="help"><b aria-hidden="true">?</b>使い方</button><small>v0.10.0</small></div>
+</aside>
+<main class="mainPane">
+  <header class="contextBar"><span class="breadcrumb">ワークスペース <i aria-hidden="true">/</i> <strong id="crumb">ミックス編集</strong></span>
+    <div class="localeSwitch" role="group" aria-label="表示言語">
+      <button type="button" data-language="ja" lang="ja">日本語</button><button type="button" data-language="en" lang="en">English</button>
+    </div><span class="privacy"><i class="lock" aria-hidden="true"></i>端末内で処理</span></header>
+  <div class="shell">
+  <section id="editorView" aria-labelledby="editorTitle">
+  <div class="toolbar spread">
+    <div><h1 id="editorTitle" tabindex="-1">ミックス編集</h1><p id="sessionInfo" class="minor">MP3・WAVなどを読み込んで、仕上がりを聴き比べます。</p></div>
+    <button id="save" class="primary" disabled><i class="arrow" aria-hidden="true"></i>WAVを保存</button>
+  </div>
+  <div class="workspace">
+    <section class="card intake">
+      <div class="spread"><h2>音源</h2>
+        <div class="tabs"><button id="one" aria-pressed="true">完成ミックス</button><button id="two" aria-pressed="false">歌声を固定</button></div>
+      </div>
+      <div class="slots">
+        <label class="drop" data-slot="base">
+          <span class="upload" aria-hidden="true"><i class="arrow"></i></span>
+          <span class="text"><strong id="baseLabel">音楽ファイルをドロップ</strong><span id="baseName" class="filename">MP3・WAVなどを選択</span></span>
+          <input id="baseFile" type="file" accept="audio/*,.mp3,.wav,.wave,.aif,.aiff,.flac,.m4a,.aac,.ogg,.oga,.opus,.webm,.weba" aria-labelledby="baseLabel">
+        </label>
+        <label class="drop" data-slot="voice" id="voiceBox" hidden>
+          <span class="upload" aria-hidden="true"><i class="arrow"></i></span>
+          <span class="text"><strong id="voiceLabel">歌声ファイル</strong><span id="voiceName" class="filename">ファイルを選択</span></span>
+          <input id="voiceFile" type="file" accept="audio/*,.mp3,.wav,.wave,.aif,.aiff,.flac,.m4a,.aac,.ogg,.oga,.opus,.webm,.weba" aria-labelledby="voiceLabel">
+        </label>
+      </div>
+      <p class="minor">MP3・WAV・M4A・AAC・FLAC・AIFF・Ogg・Opus・WebM</p>
+      <p class="minor" id="modeHelp">読み込むと、歌声を含む曲全体を自動で解析します。</p>
+      <div id="status" role="status">FADERA.htmlをEdgeまたはChromeで開いてください。</div>
+    </section>
+
+    <section class="card setup">
+      <div class="spread"><h2>仕上がり</h2><button id="toPresets" class="textButton">設定を保存</button></div>
+      <div class="styles" role="group" aria-label="仕上がり">
+        <button data-style="live" aria-pressed="true">
+          <span class="symbol live" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span><strong>生演奏風</strong><small>強弱と部屋の響きを加える</small></span></button>
+        <button data-style="dtm" aria-pressed="false">
+          <span class="symbol dtm" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span><strong>DTM</strong><small>低音を締め、打音を強調</small></span></button>
+        <button data-style="decay" aria-pressed="false">
+          <span class="symbol tail" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span><strong>余韻のみ</strong><small>長く残る高域を抑える</small></span></button>
+        <button data-style="resonance" aria-pressed="false">
+          <span class="symbol notchIcon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span><strong>高域の共鳴を抑える</strong><small>細く鳴り続ける高音を狙う</small></span></button>
+      </div>
+      <label id="recordingControl" class="recording spread rule">金物の余韻に実録音を混ぜる<input type="checkbox" role="switch" id="recording" checked></label>
+      <label id="focusControl" class="spread rule" hidden><span>対象帯域</span>
+        <select id="focusRange"><option value="wide">5–15 kHz</option><option value="lower">5–9 kHz</option><option value="upper">9–15 kHz</option></select>
+      </label>
+      <div class="rule">
+        <div class="spread"><h3><label for="amount">処理量</label></h3><output id="pct" for="amount">100%</output></div>
+        <input type="range" id="amount" min="0" max="100" value="100">
+        <div class="spread minor"><span>原音</span><span>最大</span></div>
+        <label class="row"><input id="autoAmount" type="checkbox" checked> 曲のピークに合わせて自動調整</label>
+        <p class="minor" id="advice" role="status"></p>
+      </div>
+      <p id="details" class="minor rule">出力形式　24 bit WAV</p>
+    </section>
+
+    <div class="monitor">
+      <section id="activity" class="card activity" aria-label="処理状況" hidden>
+        <div class="row"><span id="phase" role="status"></span><span id="analysisPercent"></span><button id="cancel">中止</button></div>
+        <progress id="progress" aria-labelledby="phase" max="100"></progress>
+        <div class="row metrics minor"><span id="analysisTime"></span><span id="elapsed"></span><span id="estimate"></span></div>
+      </section>
+      <section class="card deck">
+        <div class="spread"><div class="trackTitle"><p id="trackCredit">デモ曲 · Gacky · MP3</p><h2 id="name">何もなかったように青い</h2></div><button id="demo">デモで試す</button></div>
+        <div class="track">
+          <canvas id="wave" aria-label="音源の波形"></canvas>
+          <input type="range" id="seek" value="0" min="0" max="1" step=".01" aria-label="再生位置" disabled>
+        </div>
+        <div class="spread">
+          <div class="row legend"><span>原音</span><span id="diffKey" hidden>差分</span></div>
+          <span id="time">0:00 / 3:16</span>
+        </div>
+        <div class="row transport">
+          <button id="play" disabled>▶ 再生</button>
+          <div class="switcher" role="group" aria-label="試聴する音">
+            <button class="aud" data-mode="dry" aria-pressed="false" disabled>原音</button>
+            <button class="aud" id="wet" data-mode="wet" aria-pressed="true" disabled>生演奏風</button>
+            <button class="aud" data-mode="delta" aria-pressed="false" disabled>差分</button>
+          </div>
+          <button id="compareOpen" disabled>指定区間を A/B 試聴</button>
+          <button id="unloop" hidden>ループ解除</button>
+          <button id="saveExcerpt" hidden>区間WAVを保存</button>
+        </div>
+      </section>
+    </div>
+    <section class="card" id="output" hidden>
+      <h2>変化の大きい区間</h2>
+      <p class="minor">時刻を押すとループ再生します。仕上がりを変えると区間の指定がリセットされます。</p>
+      <ul class="regions" id="regions"></ul>
+      <div class="reviewActions"><button id="exportChoices" hidden>試聴記録を保存</button></div>
+      <p id="choiceSummary" role="status" class="minor"></p>
+    </section>
+  </div>
+  </section>
+  <section id="presetsView" aria-labelledby="presetsTitle" hidden>
+    <div class="toolbar"><h1 id="presetsTitle" tabindex="-1">プリセット</h1><p class="minor">よく使う仕上がりと処理量を、このブラウザーに保存できます。</p></div>
+    <div class="libraryGrid">
+      <section class="card"><h2>保存済み</h2><ul id="presetList" class="entryList"></ul><p id="presetEmpty" class="emptyState">保存したプリセットがここに並びます。</p></section>
+      <form id="presetForm" class="card"><h2>現在の設定を保存</h2><p id="currentPreset" class="settingsSummary"></p><label for="presetName">プリセット名</label><input type="text" id="presetName" required maxlength="48" placeholder="例：弾き語り・控えめ"><button class="primary" type="submit">プリセットを保存</button></form>
+    </div>
+    <p id="presetStatus" role="status" class="viewStatus"></p>
+  </section>
+  <section id="historyView" aria-labelledby="historyTitle" hidden>
+    <div class="toolbar"><h1 id="historyTitle" tabindex="-1">試聴履歴</h1><p class="minor">この音源で比較した区間と、そのとき選んだ仕上がりを確認できます。</p></div>
+    <section class="card"><div class="spread"><h2 id="historyName">今回の比較</h2><button id="historyExport" class="outlineButton" hidden>記録を保存</button></div>
+      <p id="historyEmpty" class="emptyState">ミックス編集で「指定区間を A/B 試聴」を使うと、選んだ結果がここに残ります。</p>
+      <ol id="historyList" class="entryList"></ol>
+    </section>
+  </section>
+  </div>
+</main>
+</div>
+<dialog id="compareDialog" aria-labelledby="compareTitle">
+  <div class="spread"><h2 id="compareTitle">この区間の仕上がりを選ぶ</h2><button id="compareClose" aria-label="閉じる">×</button></div>
+  <section id="trialSetup">
+    <p class="minor">残したい語尾や打音の範囲を秒で指定します。</p>
+    <div class="bounds"><label>開始（秒）<input id="trialStart" type="number" min="0" step=".001"></label><label>終了（秒）<input id="trialEnd" type="number" min="0" step=".001"></label></div>
+    <label>今の曲全体の仕上がり<select id="overallChoice"><option value="unrecorded">記録しない</option><option value="accept">採用したい</option><option value="hold">保留</option><option value="reject">採用を見送りたい</option></select></label>
+    <div class="reviewActions"><button id="prepareTrial" class="primary">A/Bを準備</button></div>
+  </section>
+  <section id="trialListen" hidden>
+    <p id="trialContext" class="minor"></p>
+    <div class="reviewActions"><button id="listenA">Aを聴く</button><button id="listenB">Bを聴く</button><button id="trialStop">停止</button></div>
+    <h3>この区間に採用する音</h3>
+    <div class="reviewActions"><button id="pickA">Aを採用</button><button id="pickB">Bを採用</button><button id="tie">同じくらい</button><button id="unsure">判断を保留</button></div>
+  </section>
+  <p id="trialFeedback" role="status"></p>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <form method="dialog" class="spread"><h2 id="guideTitle">FADERAの使い方</h2><button aria-label="閉じる">×</button></form>
+  <h3>音源を読み込む</h3>
+  <p>完成ミックスは画面のどこにでもドロップできます。「歌声を固定」では同じ位置から書き出した伴奏と歌声を別々の枠へ入れます。展開後の長さとチャンネル数を揃えてください。圧縮で末尾に余白が付いて長さが合わない場合は、同じ範囲をWAVで書き出してください。音声はこの端末内で処理します。</p>
+  <h3>聴き比べて保存する</h3>
+  <p>再生中に原音・処理音・差分を切り替え、処理量を調整します。仕上がりや実録音の設定を変えると再解析します。保存されるのは処理量と「原音を残す」の指定を反映した音です。</p>
+  <h3>高域の共鳴を抑える</h3>
+  <p>「高域の共鳴を抑える」は、選んだ帯域で周囲より強く鳴り続けるピークを検出します。打音の立ち上がりでは処理を弱めます。候補の周波数は各区間で差分が最も強かった帯域の目安です。楽器の倍音も候補になるため、「区間を比較」で聴いて選んでください。</p>
+  <h3>対応形式</h3>
+  <p>MP3、M4A（AAC）、AAC、FLAC、Ogg Vorbis、Opus、WebM（音声）はブラウザーで展開し、通常48 kHzで編集します。再生できるコーデックはブラウザーとOSにより異なります。</p>
+  <p>WAV（PCM 16/24/32 bit、float32）とAIFF（非圧縮PCM 16/24/32 bit）は32〜96 kHzの元のレートを保持します。歌声固定でこれらと圧縮音源を組み合わせる場合は、圧縮音源をWAVまたはAIFFのレートに合わせます。全形式ともモノラル・ステレオ、0.5秒以上、1ファイル245 MiB・展開後3,000万サンプル以内。書き出しは24 bit WAVです。</p>
+  <h3>参照録音</h3>
+  <p class="minor">ハイハットは <a href="https://versilian-studios.com/vcsl/" target="_blank" rel="noreferrer">Versilian Community Sample Library</a>（CC0）。ピアノの減衰曲線は <a href="https://sfzinstruments.github.io/pianos/salamander/" target="_blank" rel="noreferrer">Salamander Grand Piano, Alexander Holm</a>（<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">CC BY 3.0</a>）の録音から計算しました。</p>
+  <p>自動調整はサンプルピークの目安を−1.5 dBFSとし、原音がすでに高い場合は原音のピークを基準にします。スライダーを動かすと手動に切り替わります。仕上がり・処理量の設定はこのブラウザーに保存します。</p>
+  <h3>一部だけ原音を残す</h3>
+  <p>「指定区間を A/B 試聴」では、現在の仕上がりと、指定区間だけ原音へ戻した版を無作為な順番に割り当てます。前後1秒も一緒に、同じ再生ゲインで試聴できます。採用した音は保存用WAVにも反映されます。同じ音源では仕上がりを変えても「試聴履歴」から比較結果を確認できます。</p>
+  <h3>設定と区間を書き出す</h3>
+  <p>「設定を保存」で仕上がり、実録音、手動または自動の処理量をプリセットにできます。試聴候補や履歴から区間を再生すると、「区間WAVを保存」で現在の仕上がりをその範囲だけ書き出せます。試聴履歴は別の音源へ切り替える前に保存してください。</p>
+  <p>「デモで試す」を押すと、Gackyの『何もなかったように青い』をMP3で読み込み、全曲を編集できます。自分で選んだ音源は端末内で処理します。</p>
+  <p class="minor rule">FADERA by Gacky-Lab · v0.10.0</p>
+</dialog>
+<!-- ENGINE AND PROFILES -->
+<!-- DEMO DATA -->
+<!-- APPLICATION -->
+</body>
+</html>
