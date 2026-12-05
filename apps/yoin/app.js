@@ -407,7 +407,7 @@ function paint(){
   }
 }
 $('one').onclick=()=>setMode(false);$('two').onclick=()=>setMode(true);
-function acceptFile(slot,file){
+function acceptFile(slot,file,resume=null){
   if(!file)return;
   if($('editorView').hidden)showView('editor');
   clearHistory();
@@ -415,7 +415,7 @@ function acceptFile(slot,file){
   if(!state.stems)writeCopy('baseLabel','完成ミックス');
   $(slot+'File').title=file.name;
   literalText(slot+'Name',file.name);
-  analyze();
+  analyze(false,resume);
 }
 for(const slot of Object.keys(files)){
   const input=$(slot+'File');
@@ -441,6 +441,10 @@ function highlightDrop(slot){
 // document before the browser can open a dropped WAV as a media page.
 function dragOver(event){
   if(!containsFiles(event.dataTransfer))return;
+  if(document.querySelector('.labView:not([hidden])')){
+    if(!event.target.closest('input[type=file]'))event.preventDefault();
+    return;
+  }
   event.preventDefault();
   const slot=dropSlot(event.target);
   event.dataTransfer.dropEffect=slot?'copy':'none';
@@ -456,6 +460,10 @@ window.addEventListener('drop',event=>{
   highlightDrop(null);
   const transfer=event.dataTransfer;
   if(!containsFiles(transfer))return;
+  if(document.querySelector('.labView:not([hidden])')){
+    if(!event.target.closest('input[type=file]'))event.preventDefault();
+    return;
+  }
   event.preventDefault();
   const slot=dropSlot(event.target);
   if(!slot){message('伴奏または歌声の枠にドロップしてください。',true);return;}
@@ -614,7 +622,7 @@ for(const side of ['A','B']){
 }
 for(const outcome of ['tie','unsure'])$(outcome).onclick=()=>chooseVersion(outcome);
 $('exportChoices').onclick=()=>{
-  const data=JSON.stringify({version:'0.10.0',comparison:'local-mix-restoration',choices},null,2);
+  const data=JSON.stringify({version:'0.11.0',comparison:'local-mix-restoration',choices},null,2);
   const url=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');
   a.href=url;a.download=state.fileName+'-fadera-choices.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
 };
@@ -622,6 +630,7 @@ const navButtons=[...document.querySelectorAll('[data-view]')];
 function showView(view){
   const active=navButtons.find(button=>button.dataset.view===view);
   if(!active)return;
+  document.dispatchEvent(new CustomEvent('fadera:view',{detail:view}));
   if(view!=='editor'){stop();paint();}
   for(const button of navButtons){
     const selected=button===active;
@@ -721,6 +730,7 @@ function drawHistory(){
   }
 }
 function refreshWorkspaceLanguage(){
+  document.querySelectorAll('#noteReport [data-copy]').forEach(button=>button.textContent=t(button.dataset.copy));
   $('crumb').textContent=navButtons.find(button=>button.hasAttribute('aria-current')).textContent.trim();
   $('wet').textContent=styleName(state.style);
   if(state.result)drawRegions();

@@ -6,14 +6,15 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 app=Path(__file__).resolve().parent
-version="0.10.0"
+version="0.11.0"
 out=app.parents[1]/f"outputs/releases/FADERA-{version}"
 out.mkdir(parents=True,exist_ok=True)
 text=lambda name:(app/name).read_text(encoding="utf-8")
 profile=json.dumps(json.loads(text("profiles.json")),separators=(",",":"))
 html=text("index.html").replace("<!-- ENGINE AND PROFILES -->",'<script id="dsp">'+text("engine.js")+'</script>\n<script>const PROFILE='+profile+';</script>')
 english=json.dumps(json.loads(text("en.json")),ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
-html=html.replace("<!-- APPLICATION -->","<script>const EN="+english+";\n"+text("locale.js")+"\n"+text("app.js")+"</script>")
+listener=json.dumps(text("listener.html"),ensure_ascii=False).replace("<","\\u003c")
+html=html.replace("<!-- APPLICATION -->",'<script id="phraseDSP">'+text("phrase-tools.js")+'</script>\n<script>const LISTENER_TEMPLATE='+listener+";\nconst EN="+english+";\n"+text("locale.js")+"\n"+text("app.js")+"\n"+text("workbench.js")+"</script>")
 html=html.replace("<!-- WORKSPACE STYLES -->","<style>"+text("workspace.css")+"</style>")
 page=out/"FADERA.html"
 demo=json.loads(text("media/demo.json"))

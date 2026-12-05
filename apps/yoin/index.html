@@ -198,6 +198,9 @@ dialog button{font-size:21px}
   <div class="brand row"><span class="brandTile"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span><span>FADERA<a class="by" href="#creatorLinks" aria-label="Gacky-Labの公式リンクへ">by Gacky-Lab</a></span></div>
   <nav class="workspaceNav" aria-label="ワークスペース">
     <button data-view="editor" aria-current="page"><i class="navIcon mixIcon" aria-hidden="true"></i>ミックス編集</button>
+    <button data-view="check"><i class="navIcon mixIcon" aria-hidden="true"></i>書き出し照合</button>
+    <button data-view="score"><i class="navIcon presetIcon" aria-hidden="true"></i>歌声からMIDI</button>
+    <button data-view="listen"><i class="navIcon historyIcon" aria-hidden="true"></i>歌詞の聞き取り</button>
     <button data-view="presets"><i class="navIcon presetIcon" aria-hidden="true"></i>プリセット</button>
     <button data-view="history"><i class="navIcon historyIcon" aria-hidden="true"></i>試聴履歴</button>
   </nav>
@@ -213,7 +216,7 @@ dialog button{font-size:21px}
   <div class="localeSwitch" role="group" aria-label="表示言語">
     <button type="button" data-language="ja" lang="ja">日本語</button><button type="button" data-language="en" lang="en">English</button>
   </div>
-  <div class="railFoot"><button class="help" id="help"><b aria-hidden="true">?</b>使い方</button><small>v0.10.0</small></div>
+  <div class="railFoot"><button class="help" id="help"><b aria-hidden="true">?</b>使い方</button><small>v0.11.0</small></div>
 </aside>
 <main class="mainPane">
   <header class="contextBar"><span class="breadcrumb">ワークスペース <i aria-hidden="true">/</i> <strong id="crumb">ミックス編集</strong></span>
@@ -316,6 +319,140 @@ dialog button{font-size:21px}
     </section>
   </div>
   </section>
+  <section id="checkView" class="labView" aria-labelledby="checkTitle" hidden>
+    <div class="toolbar"><h1 id="checkTitle" tabindex="-1">書き出し照合</h1>
+      <p class="minor">ダウンロードした音源と試聴音を同じ区間・同じ音量で比較します。</p>
+      </div>
+    <div class="libraryGrid">
+      <div class="card">
+      <label>
+      <span>基準の音源 A</span>
+      <input id="checkA" type="file" accept="audio/*,.wav,.aiff,.flac,.opus">
+      </label>
+      <button id="capture" type="button" class="outlineButton">タブ音声を12秒取り込む</button>
+      <small id="captureInfo"></small>
+      <p class="minor">自分の曲を再生するタブを選び、音声共有をオンにします。</p>
+      <label>
+      <span>書き出した音源 B</span>
+      <input id="checkB" type="file" accept="audio/*,.wav,.aiff,.flac,.opus">
+      </label>
+      <label>
+      <span>Aの開始（秒）</span>
+      <input id="posA" type="number" min="0" step="0.01" value="0" required>
+      </label>
+      <label>
+      <span>Bの開始（秒）</span>
+      <input id="posB" type="number" min="0" step="0.01" value="0" required>
+      </label>
+      <label>
+      <span>長さ（1〜20秒）</span>
+      <input id="checkLen" type="number" min="1" max="20" step="0.01" value="5" required>
+      </label>
+      <label class="labTick">
+      <input id="align" type="checkbox" checked>Bの同じ箇所を自動で探す</label>
+      <button id="checkRun" type="button" class="primary">比較を準備</button>
+      </div>
+      <div class="card">
+      <label class="labTick">
+      <input id="match" type="checkbox" checked>区間の実効音量（RMS）を合わせる</label>
+      <button id="hearA" type="button" class="outlineButton" disabled>Aを再生</button>
+      <button id="hearB" type="button" class="outlineButton" disabled>Bを再生</button>
+      <audio id="checkAudio" controls preload="none" hidden></audio>
+      <button id="toMix" type="button" class="outlineButton" disabled>Bをミックス編集で開く</button>
+      </div>
+      </div>
+    <p id="checkStatus" class="viewStatus" role="status"></p>
+  </section>
+  <section id="scoreView" class="labView" aria-labelledby="scoreTitle" hidden>
+    <div class="toolbar"><h1 id="scoreTitle" tabindex="-1">歌声からMIDI</h1>
+      <p class="minor">単旋律の歌声から短いフレーズを採譜し、歌詞付きMIDIを作ります。</p>
+      </div>
+    <div class="libraryGrid">
+      <div class="card">
+      <label>
+      <span>ガイド歌声（単独ステム）</span>
+      <input id="guideVoice" type="file" accept="audio/*,.wav,.aiff,.flac,.opus">
+      </label>
+      <label>
+      <span>開始（秒）</span>
+      <input id="scoreStart" type="number" min="0" step="0.01" value="0" required>
+      </label>
+      <label>
+      <span>長さ（1〜20秒）</span>
+      <input id="scoreLen" type="number" min="1" max="20" step="0.01" value="5" required>
+      </label>
+      <button id="transcribe" type="button" class="primary">音符候補を作る</button>
+      <p class="minor">単独の歌声を使用します。息やビブラートで音符が分かれることがあります。</p>
+      </div>
+      <div class="card">
+      <label>
+      <span>音符と歌詞（開始秒 終了秒 MIDI番号 歌詞）</span>
+      <small>歌詞は1音ずつ行末に追記します。時刻は抜き出した区間の先頭を0秒とします。</small>
+      <textarea id="noteRows" rows="6" spellcheck="false"></textarea>
+      </label>
+      <button id="midiOut" type="button" class="outlineButton" disabled>歌詞付きMIDIを保存</button>
+      <label>
+      <span>VOCALOIDで歌わせたWAV</span>
+      <input id="renderVoice" type="file" accept="audio/*,.wav,.aiff,.flac,.opus">
+      </label>
+      <label>
+      <span>レンダーの開始（秒）</span>
+      <input id="renderStart" type="number" min="0" step="0.01" value="0" required>
+      </label>
+      <button id="audit" type="button" class="outlineButton" disabled>ガイドとレンダーを照合</button>
+      <div class="labPlayer">
+      <span>ガイド試聴</span>
+      <audio id="guideAudio" controls preload="none" hidden></audio>
+      </div>
+      <div class="labPlayer">
+      <span>レンダー試聴</span>
+      <audio id="renderAudio" controls preload="none" hidden></audio>
+      </div>
+      <div id="noteReport">
+      </div>
+      </div>
+      </div>
+    <p id="scoreStatus" class="viewStatus" role="status"></p>
+  </section>
+  <section id="listenView" class="labView" aria-labelledby="listenTitle" hidden>
+    <div class="toolbar"><h1 id="listenTitle" tabindex="-1">歌詞の聞き取り</h1>
+      <p class="minor">数秒の歌を初めて聴く人に渡し、聞こえた言葉を回収します。</p>
+      </div>
+    <div class="libraryGrid">
+      <div class="card">
+      <label>
+      <span>試聴させる音源 A</span>
+      <input id="sourceListenA" type="file" accept="audio/*,.wav,.aiff,.flac,.opus">
+      </label>
+      <label>
+      <span>開始（秒）</span>
+      <input id="listenStart" type="number" min="0" step="0.01" value="0" required>
+      </label>
+      <label>
+      <span>別の版 B（任意）</span>
+      <input id="sourceListenB" type="file" accept="audio/*,.wav,.aiff,.flac,.opus">
+      </label>
+      <label>
+      <span>Bの開始（秒）</span>
+      <input id="listenBStart" type="number" min="0" step="0.01" value="0" required>
+      </label>
+      <label>
+      <span>長さ（1〜20秒）</span>
+      <input id="listenLen" type="number" min="1" max="20" step="0.01" value="5" required>
+      </label>
+      <button id="packet" type="button" class="primary">配布用テストを保存</button>
+      <p class="minor">HTMLを聴き手に渡してください。2版ある場合はどちらか一方をランダムに提示します。</p>
+      </div>
+      <div class="card">
+      <label>
+      <span>返ってきた回答JSON</span>
+      <input id="responses" type="file" accept=".json,application/json" multiple>
+      </label>
+      <ul id="answers" class="entryList"></ul>
+      </div>
+      </div>
+    <p id="listenStatus" class="viewStatus" role="status"></p>
+  </section>
   <section id="presetsView" aria-labelledby="presetsTitle" hidden>
     <div class="toolbar"><h1 id="presetsTitle" tabindex="-1">プリセット</h1><p class="minor">よく使う仕上がりと処理量を、このブラウザーに保存できます。</p></div>
     <div class="libraryGrid">
@@ -369,7 +506,7 @@ dialog button{font-size:21px}
   <h3>設定と区間を書き出す</h3>
   <p>「設定を保存」で仕上がり、実録音、手動または自動の処理量をプリセットにできます。試聴候補や履歴から区間を再生すると、「区間WAVを保存」で現在の仕上がりをその範囲だけ書き出せます。試聴履歴は別の音源へ切り替える前に保存してください。</p>
   <p>「デモで試す」を押すと、Gackyの『何もなかったように青い』をMP3で読み込み、全曲を編集できます。自分で選んだ音源は端末内で処理します。</p>
-  <p class="minor rule">FADERA by Gacky-Lab · v0.10.0</p>
+  <p class="minor rule">FADERA by Gacky-Lab · v0.11.0</p>
 </dialog>
 <!-- ENGINE AND PROFILES -->
 <!-- DEMO DATA -->
