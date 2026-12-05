@@ -18,6 +18,8 @@
 
 ## 初期設定
 
+定期集計は `CF_ACCOUNT_ID` の登録で開始します。先に読み取り用トークンを Secrets に登録してください。アカウント ID が空の間は定期実行をスキップします。手動実行では設定漏れをエラーとして確認できます。
+
 1. Cloudflare Pages の FADERA で Web Analytics を有効にしてデプロイします。
 2. GitHub の Settings → Secrets and variables → Actions で、Variables に `CF_ACCOUNT_ID`、Secrets に対象アカウントの分析読み取り権限（Account Analytics: Read）のみを付けた `CF_ANALYTICS_TOKEN` を登録します。
 3. Actions → FADERA visits → Run workflow で初回実行できます。開始前や収集のない日には「観測データなし」と表示します。公開リポジトリでは長期間活動がない場合、GitHub がスケジュールを停止することがあります。

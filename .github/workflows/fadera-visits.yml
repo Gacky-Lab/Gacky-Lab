@@ -1,6 +1,9 @@
 name: FADERA visits
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/fadera-visits.yml']
   schedule:
     - cron: '7,37 * * * *'
 permissions:
@@ -10,6 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   report:
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.CF_ACCOUNT_ID != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
