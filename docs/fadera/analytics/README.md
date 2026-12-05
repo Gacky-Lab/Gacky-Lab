@@ -1,5 +1,18 @@
 # FADERA の国別アクセス
-毎日 01:17 JST に前日（日本時間）の訪問数とページ表示数を取得し、このフォルダーの `latest.md` と日付別のレポートを更新します。GitHub Actions の混雑で開始が遅れる場合があります。初回成功後に `latest.md` が作成されます。
+
+## 今日のアクセス
+
+**初回取得待ち**　Cloudflare の実測値はまだ GitHub に取り込まれていません。
+
+| 訪問 | ページ表示 | 国別内訳 | 最終取得 |
+|---:|---:|---|---|
+| — | — | 未取得 | — |
+
+<!-- report-end -->
+
+管理者は [Cloudflare の Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics) で `fadera.pages.dev` を選ぶと、GitHub の更新を待たずに収集済みのアクセスを確認できます。
+
+毎時7分・37分に、日本時間の今日0時から取得時刻までの合計と国別の内訳をこのページに掲載します。前日分は日本時間1時以降の実行で日付別ファイルにも保存します。GitHub Actions の混雑で更新が遅れる場合があります。[自動更新の実行状況](https://github.com/Gacky-Lab/Gacky-Lab/actions/workflows/fadera-visits.yml)
 
 対象は `fadera.pages.dev` の Cloudflare Web Analytics 集計です。オフライン利用、アプリ内保存、個別の利用者数は含みません。APIエラー時には既存レポートを保持します。
 

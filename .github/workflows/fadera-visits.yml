@@ -2,7 +2,7 @@ name: FADERA visits
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 16 * * *'
+    - cron: '7,37 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Fetch aggregated visits for the previous JST day
+      - name: Fetch today's visits and archive the previous JST day
         env:
           CF_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
           CF_ANALYTICS_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
