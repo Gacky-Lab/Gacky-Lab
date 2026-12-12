@@ -18,6 +18,8 @@ Gacky-Labは、AIで生成した音楽を自分の表現として作り込みた
 
 [**Research portfolio / 研究一覧**](#research-portfolio) · [**CDE**](#creative-deviation-evaluation-cde) · [**Watch the demo / デモ**](#verified-demo) · [**Engineering evidence / 検証実績**](#engineering-evidence) · [**Development roadmap / 開発計画**](#development-roadmap)
 
+[**MV production guide / ボカロ・ダンスMV制作マスター骨子**](docs/music-videos/README.md) · [Per-song review / 1曲分の記録票](docs/music-videos/REVIEW_TEMPLATE.md)
+
 ## Research at a glance / 研究全体像
 
 [![Gacky-Lab — bilingual overview of the target creators, market hypotheses, five research repositories, CDE proposal and current evidence](assets/profile-infographic.svg)](assets/profile-infographic.svg)
