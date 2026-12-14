@@ -18,11 +18,15 @@ Gacky-Labは、AIで生成した音楽を自分の表現として作り込みた
 
 [**Research portfolio / 研究一覧**](#research-portfolio) · [**CDE**](#creative-deviation-evaluation-cde) · [**Watch the demo / デモ**](#verified-demo) · [**Engineering evidence / 検証実績**](#engineering-evidence) · [**Development roadmap / 開発計画**](#development-roadmap)
 
-### Suno → 初音ミク → 3DダンスMV
+## Suno × 初音ミク V6 ｜ From a Suno song to a Hatsune Miku dance video
 
-Astra 6.3 × Gacky-Lab の制作手順を公開しています。Sunoの歌声を譜面に起こし、VOCALOID7で初音ミクに歌わせ、歌詞に合わせて表情とダンスを作ります。「君がうつってる」では主旋律648音を比較し、音の入りで改善した箇所と語尾で判断が残った箇所を記録しました。
+**[「君がうつってる」技術レポート](docs/music-videos/suno-miku/README.md) · [English case study](docs/music-videos/suno-miku/REPORT.en.md) · [3D MV](https://youtu.be/h4TrPnIPL4k) · [20秒の比較動画 / Pitch comparison](https://raw.githubusercontent.com/Gacky-Lab/Gacky-Lab/main/docs/music-videos/suno-miku/measurement-comparison.mp4)**
 
-[**制作マスター骨子 第2版 / Production guide**](docs/music-videos/README.md) · [制作手順](docs/music-videos/WORKFLOW.md) · [実測と判断例](docs/music-videos/CASES.md) · [記録票](docs/music-videos/REVIEW_TEMPLATE.md) · [MVを見る](https://youtu.be/h4TrPnIPL4k)
+Sunoの歌声から主旋律648音を採譜し、VOCALOID7で初音ミク V6に歌わせました。GPT-6.3 AstraとCodexの担当範囲について、制作記録から確認できたことを明示しています。公開したCSVとPythonで、音程の修正結果を再集計できます。
+
+We transcribed 648 notes, resynthesized the lead in VOCALOID7 and made a 3D dance video. The report documents the evidence for GPT-6.3 Astra and Codex, with [paired pitch measurements](docs/music-videos/suno-miku/pitch-errors.csv) and a [recount script](docs/music-videos/suno-miku/recount.py).
+
+[制作マスター骨子 第2版 / Production guide](docs/music-videos/README.md) · [制作手順](docs/music-videos/WORKFLOW.md) · [近作の比較](docs/music-videos/CASES.md) · [記録票](docs/music-videos/REVIEW_TEMPLATE.md)
 
 ## Research at a glance / 研究全体像
 
@@ -101,7 +105,7 @@ Actual pinned lyric, Suno proposal, MIDI, MIR and video code was exercised in on
 
 [Local browser console](https://github.com/Gacky-Lab/AI-MUSIC-VIDEO-STUDIO/blob/main/docs/LOCAL_CONSOLE.md) · [Coverage evidence](https://github.com/Gacky-Lab/AI-MUSIC-VIDEO-STUDIO/actions/runs/45548022408) (runner 182/182 lines and 13/14 branches; combined scripts 284/536 lines and 42/70 branches) · [Security evidence](https://github.com/Gacky-Lab/AI-MUSIC-VIDEO-STUDIO/actions/runs/45547458355) (zero known dependency findings in scanned sets; 24 LOW static warnings).
 
-The Suno transaction is simulated; the audio comes from a simple synthesizer driven by extracted MIDI notes, not Suno or VOCALOID singing. Real-song and human artistic acceptance remain NOT_RUN.
+This integration test simulates the Suno transaction and plays the extracted MIDI through a simple synthesizer. The runner's real-song and artistic acceptance tests remain NOT_RUN. The [separate production case](docs/music-videos/suno-miku/REPORT.en.md) documents a creator-led recording with Hatsune Miku.
 
 ## Research portfolio
 

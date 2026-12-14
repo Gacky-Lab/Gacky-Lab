@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="512" viewBox="0 0 1180 512" role="img" aria-labelledby="title description">
+  <title id="title">Gacky-Lab • Suno to Hatsune Miku V6</title>
+  <desc id="description">The separated vocal guides the editable score. Compare the new vocals against the reference, revise the score, and mix the resynthesized vocals with the backing stem for the 3D music video.</desc>
+  <rect width="1180" height="512" rx="18" fill="#091524"/>
+  <g font-family="Segoe UI, Arial, Noto Sans JP, Hiragino Sans, Yu Gothic, sans-serif" fill="#f1f6fc">
+    <path d="M46 39v12m8-19v26m8-31v36m8-26v16m8-22v28" fill="none" stroke="#5ee2ca" stroke-width="5" stroke-linecap="round"/>
+    <text x="97" y="54" font-size="26" font-weight="700">Gacky-Lab</text>
+    <text x="1136" y="53" text-anchor="end" fill="#adbed3" font-size="21">君がうつってる　 /　KIMI GA UTSUTTERU</text>
+    <path d="M44 83H1136" stroke="#31445b" stroke-width="2"/>
+    <g stroke="#5ee2ca" stroke-width="3.5" fill="none">
+      <path d="M278 270h43m-11-10l11 10-11 10m254-10h43m-11-10l11 10-11 10m254-10h43m-11-10l11 10-11 10"/>
+      <path d="M733 186v-38H447v28m-10-10l10 10 10-10"/>
+    </g>
+    <text x="590" y="130" font-size="21" fill="#5ee2ca" text-anchor="middle">試聴と音程照合　/　Listen and compare pitch</text>
+    <g transform="translate(44,186)">
+      <rect width="234" height="170" rx="13" stroke="#32465d" fill="#12243a" stroke-width="2"/>
+      <text x="18" y="34" font-weight="700" fill="#5ee2ca" font-size="19">01</text>
+      <text x="18" y="79" font-size="27" font-weight="700">Suno</text>
+      <text x="18" y="119" font-size="17">歌声と伴奏を分離</text>
+      <text x="18" y="147" font-size="17" fill="#bfcee0">Vocal &amp; backing stems</text>
+    </g>
+    <g transform="translate(330,186)">
+      <rect width="234" height="170" rx="13" stroke="#32465d" fill="#12243a" stroke-width="2"/>
+      <text x="18" y="34" font-weight="700" fill="#5ee2ca" font-size="19">02</text>
+      <text x="18" y="79" font-size="27" font-weight="700">MIDI / VPRX</text>
+      <text x="18" y="119" font-size="17">主旋律と歌詞を採譜</text>
+      <text x="18" y="147" font-size="17" fill="#bfcee0">648 lead notes</text>
+    </g>
+    <g transform="translate(616,186)">
+      <rect width="234" height="170" rx="13" stroke="#5ee2ca" fill="#10333a" stroke-width="2"/>
+      <text x="18" y="34" font-weight="700" fill="#5ee2ca" font-size="19">03</text>
+      <text x="18" y="79" font-size="27" font-weight="700">初音ミク V6</text>
+      <text x="18" y="119" font-size="17">VOCALOID7 で再歌唱</text>
+      <text x="18" y="147" font-size="17" fill="#bfcee0">ORIGINAL + SOFT</text>
+    </g>
+    <g transform="translate(902,186)">
+      <rect width="234" height="170" rx="13" stroke="#32465d" fill="#12243a" stroke-width="2"/>
+      <text x="18" y="34" font-weight="700" fill="#5ee2ca" font-size="19">04</text>
+      <text x="18" y="79" font-size="27" font-weight="700">WAV + 3D MV</text>
+      <text x="18" y="119" font-size="17">伴奏とミックス・映像化</text>
+      <text x="18" y="147" font-size="17" fill="#bfcee0">228.8 s  /  6,864 frames</text>
+    </g>
+    <path d="M161 356v59h858v-50m-10 10l10-10 10 10" stroke="#f7bb89" stroke-width="3.5" fill="none"/>
+    <text x="590" y="459" fill="#f7bb89" text-anchor="middle" font-size="22">分離した伴奏をそのまま使う　/　Retain the backing stem</text>
+  </g>
+</svg>

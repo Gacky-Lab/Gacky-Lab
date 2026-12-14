@@ -10,6 +10,8 @@ Sunoから分けた歌声を採譜し、初音ミクで歌い直す。音符の�
 | 原唱への近さ、口元の変形、ダンスの滑らかさをどう測ったか知る | [「君がうつってる」と近作の比較事例](CASES.md) |
 | 合否を決める、次作に引き継ぐ | このページの採点表と[曲ごとの記録票](REVIEW_TEMPLATE.md) |
 
+**実例から始める**　[「君がうつってる」の技術レポート](suno-miku/README.md) ｜ [English](suno-miku/REPORT.en.md) ｜ [比較動画・20秒](https://raw.githubusercontent.com/Gacky-Lab/Gacky-Lab/main/docs/music-videos/suno-miku/measurement-comparison.mp4)
+
 ### 最初の試作から公開後まで
 
 最初に「残したい表現」と「直したい違和感」を一つずつ決める。たとえば、サビで声が前へ出る勢いは残し、休符のあとの一語だけ遅れて聞こえる箇所を直す。
