@@ -18,7 +18,11 @@ Gacky-Labは、AIで生成した音楽を自分の表現として作り込みた
 
 [**Research portfolio / 研究一覧**](#research-portfolio) · [**CDE**](#creative-deviation-evaluation-cde) · [**Watch the demo / デモ**](#verified-demo) · [**Engineering evidence / 検証実績**](#engineering-evidence) · [**Development roadmap / 開発計画**](#development-roadmap)
 
-[**MV production guide / ボカロ・ダンスMV制作マスター骨子**](docs/music-videos/README.md) · [Per-song review / 1曲分の記録票](docs/music-videos/REVIEW_TEMPLATE.md)
+### Suno → 初音ミク → 3DダンスMV
+
+Astra 6.3 × Gacky-Lab の制作手順を公開しています。Sunoの歌声を譜面に起こし、VOCALOID7で初音ミクに歌わせ、歌詞に合わせて表情とダンスを作ります。「君がうつってる」では主旋律648音を比較し、音の入りで改善した箇所と語尾で判断が残った箇所を記録しました。
+
+[**制作マスター骨子 第2版 / Production guide**](docs/music-videos/README.md) · [制作手順](docs/music-videos/WORKFLOW.md) · [実測と判断例](docs/music-videos/CASES.md) · [記録票](docs/music-videos/REVIEW_TEMPLATE.md) · [MVを見る](https://youtu.be/h4TrPnIPL4k)
 
 ## Research at a glance / 研究全体像
 
@@ -77,7 +81,7 @@ Accepted works may contain unwanted changes; rejected works may contain desirabl
 
 **5 research projects · Five-repository synthetic integration · 11/11 stages passed**
 
-This is a research portfolio, not a production-ready service. User demand, comparative effectiveness, artistic quality and full real-song production remain unvalidated. / 研究ポートフォリオであり、完成した商用サービスではありません。需要の代表性・比較優位・芸術的品質・実楽曲の一貫制作は未実証です。
+The production notes document creator-led work on individual songs. Demand, comparative benefits, artistic quality and fully automated production across songs remain unvalidated. / 制作者が判断を重ねた個別の楽曲制作を記録しています。需要の代表性、比較優位、芸術的品質の向上、複数曲にわたる一貫自動制作は未実証です。
 
 ## Verified demo
 
@@ -154,7 +158,7 @@ The architecture shows the intended production system. It is not a claim that ev
 
 ## 日本語
 
-Gacky-Labは、製造業の生産技術・品質保証・要求定義の考え方をAI音楽制作に応用する個人研究プロジェクトです。歌詞設計、Sunoによる生成、音楽解析、VOCALOID、MV制作を独立した工程として設計し、再現可能な制作基盤を目指しています。現時点では合成素材による技術検証が中心であり、実楽曲の一貫自動制作や芸術的品質の向上は未実証です。
+Gacky-Labは、製造業の生産技術・品質保証・要求定義の考え方をAI音楽制作に応用する個人研究プロジェクトです。歌詞設計、Sunoによる生成、音楽解析、VOCALOID、MV制作を独立した工程として設計し、再現可能な制作基盤を目指しています。合成素材での統合検証と、実楽曲での再歌唱・調声・3D MV制作の記録を公開しています。実楽曲の一貫自動制作や芸術的品質の向上は未実証です。
 
 Independent personal research. Not affiliated with Suno, Yamaha, Crypton, Remotion or other providers. No blanket reuse license is granted; third-party terms apply.
 
